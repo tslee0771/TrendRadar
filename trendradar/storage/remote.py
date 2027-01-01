@@ -99,8 +99,9 @@ class RemoteStorageBackend(SQLiteStorageMixin, StorageBackend):
         use_sigv2 = "myqcloud.com" in endpoint_url.lower() or "aliyuncs.com" in endpoint_url.lower()
         signature_version = 's3' if use_sigv2 else 's3v4'
 
+        use_path_style = "supabase" in endpoint_url.lower()
         s3_config = BotoConfig(
-            s3={"addressing_style": "virtual"},
+            s3={"addressing_style": "path" if use_path_style else "virtual"},
             signature_version=signature_version,
         )
 
